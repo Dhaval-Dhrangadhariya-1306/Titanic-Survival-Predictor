@@ -1,0 +1,600 @@
+{
+  "final_selected_production_model": "Existing Random Forest (ml-api/models/titanic_model.joblib)",
+  "selection_decision": "Retained baseline Random Forest because candidate model did not achieve a statistically or practically convincing improvement on the locked holdout test set.",
+  "dataset_summary": {
+    "total_rows": 891,
+    "train_rows": 712,
+    "test_rows": 179,
+    "split": "80/20 stratified (random_state=42)",
+    "features": [
+      "pclass",
+      "sex",
+      "age",
+      "sibsp",
+      "parch",
+      "fare",
+      "embarked"
+    ]
+  },
+  "retained_production_model_test_metrics": {
+    "accuracy": 0.8101,
+    "precision": 0.8723,
+    "recall": 0.5942,
+    "f1": 0.7069,
+    "balanced_accuracy": 0.7698,
+    "confusion_matrix": [
+      [
+        104,
+        6
+      ],
+      [
+        28,
+        41
+      ]
+    ],
+    "roc_auc": 0.8337,
+    "brier_score": 0.1436
+  },
+  "selected_candidate_test_metrics": {
+    "model": "Tuned HistGradientBoosting",
+    "artifact": "ml-api/models/titanic_model_candidate.joblib",
+    "default_threshold_0_50": {
+      "accuracy": 0.7989,
+      "precision": 0.7705,
+      "recall": 0.6812,
+      "f1": 0.7231,
+      "balanced_accuracy": 0.7769,
+      "confusion_matrix": [
+        [
+          96,
+          14
+        ],
+        [
+          22,
+          47
+        ]
+      ],
+      "roc_auc": 0.8094,
+      "brier_score": 0.1617
+    },
+    "oof_threshold": {
+      "threshold": 0.62,
+      "metrics": {
+        "accuracy": 0.7542,
+        "precision": 0.7551,
+        "recall": 0.5362,
+        "f1": 0.6271,
+        "balanced_accuracy": 0.7136,
+        "confusion_matrix": [
+          [
+            98,
+            12
+          ],
+          [
+            32,
+            37
+          ]
+        ],
+        "roc_auc": 0.8094,
+        "brier_score": 0.1617
+      }
+    },
+    "paired_significance_vs_baseline": {
+      "candidate_right_baseline_wrong": 7,
+      "baseline_right_candidate_wrong": 9,
+      "acc_diff_bootstrap_95_ci": [
+        -0.0559,
+        0.0335
+      ]
+    }
+  },
+  "permutation_importance_holdout": [
+    {
+      "feature": "sex",
+      "importance_mean": 0.1916,
+      "importance_std": 0.0283
+    },
+    {
+      "feature": "pclass",
+      "importance_mean": 0.0767,
+      "importance_std": 0.016
+    },
+    {
+      "feature": "sibsp",
+      "importance_mean": 0.0212,
+      "importance_std": 0.0051
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.0188,
+      "importance_std": 0.0103
+    },
+    {
+      "feature": "fare",
+      "importance_mean": 0.0143,
+      "importance_std": 0.0055
+    },
+    {
+      "feature": "embarked",
+      "importance_mean": 0.0127,
+      "importance_std": 0.0075
+    },
+    {
+      "feature": "parch",
+      "importance_mean": 0.0093,
+      "importance_std": 0.0026
+    }
+  ],
+  "feature_engineering_cv": [
+    {
+      "name": "baseline_7_features",
+      "cv_acc_mean": 0.8132,
+      "cv_acc_std": 0.0326,
+      "cv_prec_mean": 0.8183,
+      "cv_rec_mean": 0.6628,
+      "cv_f1_mean": 0.7311,
+      "cv_bal_acc_mean": 0.7848,
+      "cv_auc_mean": 0.8714,
+      "fe_kwargs": {},
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "plus_family_size",
+      "cv_acc_mean": 0.816,
+      "cv_acc_std": 0.028,
+      "cv_prec_mean": 0.825,
+      "cv_rec_mean": 0.6627,
+      "cv_f1_mean": 0.7339,
+      "cv_bal_acc_mean": 0.787,
+      "cv_auc_mean": 0.875,
+      "fe_kwargs": {
+        "add_family_size": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "family_size"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "plus_is_alone",
+      "cv_acc_mean": 0.8174,
+      "cv_acc_std": 0.0329,
+      "cv_prec_mean": 0.8341,
+      "cv_rec_mean": 0.6555,
+      "cv_f1_mean": 0.7332,
+      "cv_bal_acc_mean": 0.7868,
+      "cv_auc_mean": 0.8729,
+      "fe_kwargs": {
+        "add_is_alone": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "is_alone"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "plus_fare_per_person",
+      "cv_acc_mean": 0.8188,
+      "cv_acc_std": 0.0318,
+      "cv_prec_mean": 0.8209,
+      "cv_rec_mean": 0.6809,
+      "cv_f1_mean": 0.7424,
+      "cv_bal_acc_mean": 0.7927,
+      "cv_auc_mean": 0.8786,
+      "fe_kwargs": {
+        "add_fare_per_person": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "fare_per_person"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "plus_age_group",
+      "cv_acc_mean": 0.8202,
+      "cv_acc_std": 0.0217,
+      "cv_prec_mean": 0.8277,
+      "cv_rec_mean": 0.6737,
+      "cv_f1_mean": 0.7412,
+      "cv_bal_acc_mean": 0.7925,
+      "cv_auc_mean": 0.8724,
+      "fe_kwargs": {
+        "add_age_group": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked",
+        "age_group"
+      ]
+    },
+    {
+      "name": "age_group_replacing_age",
+      "cv_acc_mean": 0.816,
+      "cv_acc_std": 0.0224,
+      "cv_prec_mean": 0.834,
+      "cv_rec_mean": 0.6519,
+      "cv_f1_mean": 0.7307,
+      "cv_bal_acc_mean": 0.785,
+      "cv_auc_mean": 0.8672,
+      "fe_kwargs": {
+        "add_age_group": true
+      },
+      "num_cols": [
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked",
+        "age_group"
+      ]
+    },
+    {
+      "name": "plus_family_cat",
+      "cv_acc_mean": 0.816,
+      "cv_acc_std": 0.0195,
+      "cv_prec_mean": 0.815,
+      "cv_rec_mean": 0.6776,
+      "cv_f1_mean": 0.7383,
+      "cv_bal_acc_mean": 0.7899,
+      "cv_auc_mean": 0.8735,
+      "fe_kwargs": {
+        "add_family_cat": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked",
+        "family_cat"
+      ]
+    },
+    {
+      "name": "plus_is_child",
+      "cv_acc_mean": 0.8244,
+      "cv_acc_std": 0.0255,
+      "cv_prec_mean": 0.8444,
+      "cv_rec_mean": 0.6665,
+      "cv_f1_mean": 0.7438,
+      "cv_bal_acc_mean": 0.7946,
+      "cv_auc_mean": 0.8733,
+      "fe_kwargs": {
+        "add_is_child": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "is_child"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "combo_family_fare_alone",
+      "cv_acc_mean": 0.8132,
+      "cv_acc_std": 0.028,
+      "cv_prec_mean": 0.8104,
+      "cv_rec_mean": 0.6737,
+      "cv_f1_mean": 0.7346,
+      "cv_bal_acc_mean": 0.7868,
+      "cv_auc_mean": 0.8777,
+      "fe_kwargs": {
+        "add_family_size": true,
+        "add_is_alone": true,
+        "add_fare_per_person": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "family_size",
+        "is_alone",
+        "fare_per_person"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked"
+      ]
+    },
+    {
+      "name": "combo_all_derived",
+      "cv_acc_mean": 0.8062,
+      "cv_acc_std": 0.026,
+      "cv_prec_mean": 0.8047,
+      "cv_rec_mean": 0.6629,
+      "cv_f1_mean": 0.7242,
+      "cv_bal_acc_mean": 0.7791,
+      "cv_auc_mean": 0.8808,
+      "fe_kwargs": {
+        "add_family_size": true,
+        "add_is_alone": true,
+        "add_fare_per_person": true,
+        "add_age_group": true,
+        "add_family_cat": true
+      },
+      "num_cols": [
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "family_size",
+        "is_alone",
+        "fare_per_person"
+      ],
+      "cat_cols": [
+        "pclass",
+        "sex",
+        "embarked",
+        "age_group",
+        "family_cat"
+      ]
+    }
+  ],
+  "extra_columns_cv": [
+    {
+      "name": "plus_who_adult_male",
+      "extra_cols": [
+        "who",
+        "adult_male"
+      ],
+      "cv_acc_mean": 0.8258,
+      "cv_acc_std": 0.0236,
+      "cv_prec_mean": 0.8337,
+      "cv_rec_mean": 0.6848,
+      "cv_f1_mean": 0.7502,
+      "cv_bal_acc_mean": 0.7992,
+      "cv_auc_mean": 0.8728
+    },
+    {
+      "name": "plus_alone",
+      "extra_cols": [
+        "alone"
+      ],
+      "cv_acc_mean": 0.8104,
+      "cv_acc_std": 0.0303,
+      "cv_prec_mean": 0.8157,
+      "cv_rec_mean": 0.6556,
+      "cv_f1_mean": 0.7258,
+      "cv_bal_acc_mean": 0.7811,
+      "cv_auc_mean": 0.8708
+    },
+    {
+      "name": "plus_deck",
+      "extra_cols": [
+        "deck"
+      ],
+      "cv_acc_mean": 0.8202,
+      "cv_acc_std": 0.0153,
+      "cv_prec_mean": 0.8224,
+      "cv_rec_mean": 0.6811,
+      "cv_f1_mean": 0.7433,
+      "cv_bal_acc_mean": 0.7939,
+      "cv_auc_mean": 0.8751
+    }
+  ],
+  "cv_comparison_table": [
+    {
+      "model": "Existing Random Forest (7 feats)",
+      "nested_cv_acc_mean": null,
+      "nested_cv_acc_std": null,
+      "cv_acc_mean": 0.8132,
+      "cv_acc_std": 0.0326,
+      "cv_prec_mean": 0.8183,
+      "cv_rec_mean": 0.6628,
+      "cv_f1_mean": 0.7311,
+      "cv_bal_acc_mean": 0.7848,
+      "cv_auc_mean": 0.8714,
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 3
+      }
+    },
+    {
+      "model": "Engineered Random Forest (+ is_child)",
+      "nested_cv_acc_mean": null,
+      "nested_cv_acc_std": null,
+      "cv_acc_mean": 0.8244,
+      "cv_acc_std": 0.0255,
+      "cv_prec_mean": 0.8444,
+      "cv_rec_mean": 0.6665,
+      "cv_f1_mean": 0.7438,
+      "cv_bal_acc_mean": 0.7946,
+      "cv_auc_mean": 0.8733,
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 3,
+        "fe": "is_child"
+      }
+    },
+    {
+      "model": "Tuned Random Forest",
+      "nested_cv_acc_mean": 0.823,
+      "nested_cv_acc_std": 0.0094,
+      "cv_acc_mean": 0.8146,
+      "cv_acc_std": 0.0275,
+      "cv_prec_mean": 0.7974,
+      "cv_rec_mean": 0.6995,
+      "cv_f1_mean": 0.744,
+      "cv_bal_acc_mean": 0.7929,
+      "cv_auc_mean": 0.8764,
+      "best_params": {
+        "classifier__n_estimators": 500,
+        "classifier__min_samples_split": 8,
+        "classifier__min_samples_leaf": 1,
+        "classifier__max_features": "sqrt",
+        "classifier__max_depth": 10,
+        "classifier__class_weight": null
+      }
+    },
+    {
+      "model": "Tuned Extra Trees",
+      "nested_cv_acc_mean": 0.8034,
+      "nested_cv_acc_std": 0.0072,
+      "cv_acc_mean": 0.8272,
+      "cv_acc_std": 0.0242,
+      "cv_prec_mean": 0.8807,
+      "cv_rec_mean": 0.6373,
+      "cv_f1_mean": 0.7375,
+      "cv_bal_acc_mean": 0.7914,
+      "cv_auc_mean": 0.8651,
+      "best_params": {
+        "classifier__n_estimators": 500,
+        "classifier__min_samples_split": 6,
+        "classifier__min_samples_leaf": 4,
+        "classifier__max_features": "log2",
+        "classifier__max_depth": 14,
+        "classifier__class_weight": null
+      }
+    },
+    {
+      "model": "Tuned Gradient Boosting",
+      "nested_cv_acc_mean": 0.8188,
+      "nested_cv_acc_std": 0.0092,
+      "cv_acc_mean": 0.8259,
+      "cv_acc_std": 0.0288,
+      "cv_prec_mean": 0.8075,
+      "cv_rec_mean": 0.7215,
+      "cv_f1_mean": 0.7612,
+      "cv_bal_acc_mean": 0.8062,
+      "cv_auc_mean": 0.8829,
+      "best_params": {
+        "classifier__subsample": 0.85,
+        "classifier__n_estimators": 50,
+        "classifier__min_samples_leaf": 5,
+        "classifier__max_depth": 4,
+        "classifier__learning_rate": 0.15
+      }
+    },
+    {
+      "model": "Tuned HistGradientBoosting",
+      "nested_cv_acc_mean": 0.8259,
+      "nested_cv_acc_std": 0.027,
+      "cv_acc_mean": 0.8244,
+      "cv_acc_std": 0.0262,
+      "cv_prec_mean": 0.8108,
+      "cv_rec_mean": 0.7143,
+      "cv_f1_mean": 0.7581,
+      "cv_bal_acc_mean": 0.8037,
+      "cv_auc_mean": 0.8736,
+      "best_params": {
+        "classifier__min_samples_leaf": 30,
+        "classifier__max_iter": 200,
+        "classifier__max_depth": 4,
+        "classifier__learning_rate": 0.1,
+        "classifier__l2_regularization": 0.1
+      }
+    },
+    {
+      "model": "Tuned SVC (RBF)",
+      "nested_cv_acc_mean": 0.8202,
+      "nested_cv_acc_std": 0.0176,
+      "cv_acc_mean": 0.8272,
+      "cv_acc_std": 0.0115,
+      "cv_prec_mean": 0.8458,
+      "cv_rec_mean": 0.674,
+      "cv_f1_mean": 0.7492,
+      "cv_bal_acc_mean": 0.7983,
+      "cv_auc_mean": 0.8338,
+      "best_params": {
+        "classifier__gamma": 0.1,
+        "classifier__class_weight": null,
+        "classifier__C": 10.0
+      }
+    },
+    {
+      "model": "Tuned Logistic Regression",
+      "nested_cv_acc_mean": 0.7978,
+      "nested_cv_acc_std": 0.0265,
+      "cv_acc_mean": 0.8132,
+      "cv_acc_std": 0.0161,
+      "cv_prec_mean": 0.7959,
+      "cv_rec_mean": 0.6924,
+      "cv_f1_mean": 0.7393,
+      "cv_bal_acc_mean": 0.7904,
+      "cv_auc_mean": 0.8524,
+      "best_params": {
+        "classifier__class_weight": null,
+        "classifier__C": 0.1
+      }
+    }
+  ],
+  "phase5_oof_threshold_and_calibration": {
+    "baseline_oof_brier": 0.1288,
+    "candidate_oof_brier_raw": 0.1317,
+    "candidate_oof_brier_sigmoid": 0.1284,
+    "candidate_oof_brier_isotonic": 0.1287,
+    "default_threshold_0_50": {
+      "threshold": 0.5,
+      "oof_accuracy": 0.8244,
+      "oof_precision": 0.8058,
+      "oof_recall": 0.7143,
+      "oof_f1": 0.7573,
+      "oof_balanced_acc": 0.8036
+    },
+    "best_oof_threshold": {
+      "threshold": 0.62,
+      "oof_accuracy": 0.8301,
+      "oof_precision": 0.8486,
+      "oof_recall": 0.6777,
+      "oof_f1": 0.7536,
+      "oof_balanced_acc": 0.8012
+    }
+  }
+}

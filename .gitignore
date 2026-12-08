@@ -19,6 +19,9 @@ dist-ssr/
 *.local
 npm-debug.log*
 
+# Experimental candidate models (excluded from release commits)
+*_candidate.joblib
+
 # OS / Editor
 .DS_Store
 Thumbs.db
