@@ -1,0 +1,55 @@
+:root {
+  --navy-950: #0b162c;
+  --navy-900: #0f1f3d;
+  --navy-800: #172e59;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-100: #dbeafe;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+  --green-700: #15803d;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --red-700: #b91c1c;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --amber-700: #b45309;
+  --amber-100: #fef3c7;
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color: var(--slate-900);
+  background-color: var(--slate-100);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--slate-100);
+  color: var(--slate-900);
+  line-height: 1.5;
+}
